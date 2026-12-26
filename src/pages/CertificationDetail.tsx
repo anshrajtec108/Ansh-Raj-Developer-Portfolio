@@ -4,9 +4,9 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Award, ExternalLink, Calendar, Building, CheckCircle2, ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft, Award, Calendar, Building, CheckCircle2, ArrowRight } from "lucide-react";
+import { useEffect } from "react";
+import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
 export default function CertificationDetail() {

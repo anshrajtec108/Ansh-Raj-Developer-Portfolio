@@ -201,12 +201,12 @@ export const seedData: PortfolioData = {
         "Helmet.js for securing HTTP headers"
       ],
       screenshotUrls: [
-        "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+        `${import.meta.env.BASE_URL}proofs/security-audit.png`,
+        `${import.meta.env.BASE_URL}projects/auth-thumb.png`
       ],
       challenges: "Balancing security with user experience, particularly around token expiration and silent refreshes without compromising the security model.",
       learnings: "Deepened understanding of web security vulnerabilities (OWASP Top 10) and practical mitigation strategies in Node.js environments.",
-      thumbnailUrl: "https://images.unsplash.com/photo-1555949963-aa79dcee57d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      thumbnailUrl: `${import.meta.env.BASE_URL}projects/auth-thumb.png`,
       featured: true
     },
     {
@@ -230,11 +230,11 @@ export const seedData: PortfolioData = {
         "Admin-only route protection"
       ],
       screenshotUrls: [
-        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+        `${import.meta.env.BASE_URL}projects/store-thumb.png`
       ],
       challenges: "Designing a flexible database schema to handle variable product attributes and variants (e.g., sizes, colors).",
       learnings: "Gained experience in complex MongoDB aggregation pipelines for reporting and handling third-party API integrations like Stripe.",
-      thumbnailUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      thumbnailUrl: `${import.meta.env.BASE_URL}projects/store-thumb.png`,
       featured: true
     },
     {
@@ -254,11 +254,11 @@ export const seedData: PortfolioData = {
       ],
       securityFeatures: [],
       screenshotUrls: [
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+        `${import.meta.env.BASE_URL}projects/dataviz-thumb.png`
       ],
       challenges: "Optimizing render performance when handling and animating large datasets (10,000+ records) on the client side.",
       learnings: "Mastered React performance optimization techniques including useMemo, useCallback, and windowing/virtualization.",
-      thumbnailUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      thumbnailUrl: `${import.meta.env.BASE_URL}projects/dataviz-thumb.png`,
       featured: true
     }
   ],

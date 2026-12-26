@@ -4,7 +4,7 @@ import { isAuthenticated, logout } from "@/lib/auth";
 import { usePortfolio } from "@/contexts/PortfolioContext";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { LogOut, Home, Save, Download, Upload, AlertCircle } from "lucide-react";
+import { LogOut, Home, Download, Upload, AlertCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { exportData } from "@/lib/storage";
 

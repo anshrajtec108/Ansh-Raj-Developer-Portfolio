@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "next-themes";
 import { PortfolioProvider } from "@/contexts/PortfolioContext";
+import { MotionConfig } from "framer-motion";
 
 import Home from "@/pages/Home";
 import ProjectDetail from "@/pages/ProjectDetail";
@@ -13,7 +14,6 @@ import CertificationDetail from "@/pages/CertificationDetail";
 import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
 import NotFound from "@/pages/not-found";
-import SprintTracker from "@/pages/SprintTracker";
 
 const queryClient = new QueryClient();
 
@@ -27,7 +27,6 @@ function Router() {
       <Route path="/certifications/:slug" component={CertificationDetail} />
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/admin" component={AdminDashboard} />
-      <Route path="/sprint-15" component={SprintTracker} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -35,14 +34,16 @@ function Router() {
 
 function App() {
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
       <PortfolioProvider>
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
-            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-              <Router />
-            </WouterRouter>
-            <Toaster />
+            <MotionConfig reducedMotion="user">
+              <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+                <Router />
+              </WouterRouter>
+              <Toaster />
+            </MotionConfig>
           </TooltipProvider>
         </QueryClientProvider>
       </PortfolioProvider>

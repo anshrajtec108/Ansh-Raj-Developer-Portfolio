@@ -3,12 +3,41 @@ import { seedData } from '../data/seed';
 
 const STORAGE_KEY = 'portfolio:data';
 const ENGINEERING_UPGRADE_KEY = 'portfolio:migration:engineering-v1';
+const LOCAL_PROJECT_IMAGES: Record<string, string> = {
+  'photo-1555949963-ff9fe0c870eb': 'proofs/security-audit.png',
+  'photo-1551288049-bebda4e38f71': 'projects/dataviz-thumb.png',
+  'photo-1555949963-aa79dcee57d5': 'projects/auth-thumb.png',
+  'photo-1460925895917-afdab827c52f': 'projects/store-thumb.png',
+};
+
+const migrateProjectImageUrl = (url: string): string => {
+  const imageId = url.match(/images\.unsplash\.com\/(photo-[^?]+)/)?.[1];
+  const localImage = imageId ? LOCAL_PROJECT_IMAGES[imageId] : undefined;
+  return localImage ? `${import.meta.env.BASE_URL}${localImage}` : url;
+};
 
 export const loadData = (): PortfolioData => {
   try {
     const data = localStorage.getItem(STORAGE_KEY);
     if (data) {
       const parsed = JSON.parse(data) as PortfolioData;
+      let projectImagesMigrated = false;
+      parsed.projects.forEach(project => {
+        const thumbnailUrl = migrateProjectImageUrl(project.thumbnailUrl);
+        const screenshotUrls = project.screenshotUrls.map(migrateProjectImageUrl);
+        if (
+          thumbnailUrl !== project.thumbnailUrl ||
+          screenshotUrls.some((url, index) => url !== project.screenshotUrls[index])
+        ) {
+          project.thumbnailUrl = thumbnailUrl;
+          project.screenshotUrls = screenshotUrls;
+          projectImagesMigrated = true;
+        }
+      });
+      if (projectImagesMigrated) {
+        saveData(parsed);
+      }
+
       // Migrate existing data to include proofs
       if (!parsed.proofs) {
         parsed.proofs = [];

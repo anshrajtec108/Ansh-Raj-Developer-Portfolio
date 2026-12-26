@@ -129,34 +129,6 @@ npm run build
 npm run serve
 ```
 
-## Private Engineering Sprint Tracker
-
-The private tracker is available at `/sprint-15`. Its API and database access run server-side; do not add `VITE_` to any Supabase secret or session variable.
-
-### Supabase setup
-
-1. In the Supabase dashboard, open **SQL Editor**, create a new query, paste the contents of [`supabase/migrations/20261116000000_sprint_tracker.sql`](./supabase/migrations/20261116000000_sprint_tracker.sql), and run it. This creates the tracker tables, indexes, rate-limit functions, and RLS policies. The migration must succeed before the tracker can persist data.
-2. In **Project Settings → API Keys**, create/rotate a server-only secret key. Do not use the publishable key as the server database credential and do not paste secret keys into source files, commits, or chat.
-3. Keep the `.env.local` file in the project root and set:
-
-   ```text
-   SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-   SUPABASE_PUBLISHABLE_KEY=your-publishable-key
-   SUPABASE_SECRET_KEY=your-rotated-server-secret-key
-   SPRINT_ACCESS_PIN=your-private-pin
-   SPRINT_SESSION_SECRET=at-least-32-random-bytes
-   ```
-
-   `.env.local` is ignored by Git. The Vite development server reads these values for its local server endpoints. Restart it after editing this file. `.env.example` contains placeholders only.
-
-### Vercel setup
-
-In the Vercel project, open **Settings → Environment Variables** and add the same five variables for the environments where the tracker should run. `SUPABASE_SECRET_KEY`, `SPRINT_ACCESS_PIN`, and `SPRINT_SESSION_SECRET` must remain server-only values (never use the `VITE_` prefix). Redeploy after adding or rotating values.
-
-Open `/sprint-15`, unlock with the configured PIN, and verify a saved entry remains after refresh. Test from another device to confirm shared Supabase persistence. Do not treat the tracker as connected until this round trip succeeds.
-
-Rotate the PIN or session secret by changing the corresponding environment variable and restarting/redeploying. Rotating `SPRINT_SESSION_SECRET` invalidates existing sessions. Rotate the Supabase secret in the dashboard and update the environment variable before revoking the old key.
-
 ## Deployment Guide for Beginners
 
 ### Option 1: Deploy on GitHub

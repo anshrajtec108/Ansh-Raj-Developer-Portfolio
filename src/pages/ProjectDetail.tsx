@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, GitBranch, ExternalLink, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { useEffect } from "react";
-import { MotionConfig, motion } from "framer-motion";
+import { motion } from "framer-motion";
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -44,8 +44,7 @@ export default function ProjectDetail() {
       <Navbar />
       
       <main className="flex-grow pt-32 pb-24">
-        <MotionConfig reducedMotion="user">
-        <article className="container mx-auto px-6 md:px-12 max-w-5xl">
+        <article className="container mx-auto px-4 sm:px-6 md:px-12 max-w-5xl">
           
           <Link href="/#projects" className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors mb-12 font-medium">
             <ArrowLeft className="mr-2 h-4 w-4" /> Back to all projects
@@ -105,7 +104,7 @@ export default function ProjectDetail() {
             <img 
               src={project.architectureImageUrl || project.thumbnailUrl} 
               alt={project.architectureImageUrl ? `${project.title} request flow and database architecture` : `${project.title} project preview`} 
-              className="h-auto max-h-[34rem] w-full object-contain"
+              className="block h-auto max-h-[34rem] w-full max-w-full object-contain"
               loading="eager"
             />
             {project.architectureImageUrl && (
@@ -115,7 +114,7 @@ export default function ProjectDetail() {
             )}
           </motion.figure>
 
-          <div className="grid md:grid-cols-[1fr_250px] gap-16 items-start">
+          <div className="grid md:grid-cols-[minmax(0,1fr)_250px] gap-10 md:gap-16 items-start">
             
             <div className="space-y-16">
               <section>
@@ -239,7 +238,6 @@ export default function ProjectDetail() {
             
           </div>
         </article>
-        </MotionConfig>
       </main>
 
       <Footer />
