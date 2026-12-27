@@ -1,11 +1,20 @@
 import { usePortfolio } from "../../contexts/PortfolioContext";
 import { Button } from "../ui/button";
-import { ArrowDownRight, ArrowRight, GitBranch, Link as LinkIcon, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowRight, GitBranch, Link as LinkIcon, Mail, RotateCw } from "lucide-react";
 import { motion } from "framer-motion";
+import { useState } from "react";
 
 export function Hero() {
   const { data } = usePortfolio();
+  const [roadmapVisible, setRoadmapVisible] = useState(false);
   const firstName = data.profile.name.split(" ")[0];
+  const roadmap = [
+    ["Software Developer", "Full-Stack Foundations"],
+    ["Backend Engineering", "Node.js, APIs, SQL"],
+    ["System Design", "Caching, Queues, Concurrency"],
+    ["Production-Grade Systems", "Fault Tolerance & Load Testing"],
+    ["Applied AI & RAG Systems", "LLMs, Embeddings, Vector DBs"],
+  ];
 
   return (
     <section className="relative isolate flex min-h-[88vh] items-center overflow-hidden pt-24 pb-16">
@@ -69,14 +78,54 @@ export function Hero() {
           className="mx-auto w-full max-w-sm lg:ml-auto"
         >
           <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-black/20">
-            <div className="aspect-[4/5] overflow-hidden bg-muted">
-              <img
-                src={data.profile.profilePhotoUrl}
-                alt={`${data.profile.name}, developer`}
-                className="h-full w-full object-cover"
-                loading="eager"
-              />
-            </div>
+            <button
+              type="button"
+              className={`profile-flip-scene ${roadmapVisible ? "is-flipped" : ""}`}
+              onClick={() => setRoadmapVisible(visible => !visible)}
+              aria-pressed={roadmapVisible}
+              aria-label={roadmapVisible ? "Show profile photo" : "Show developer roadmap"}
+            >
+              <span className="profile-flip-inner">
+                <span className="profile-flip-face profile-flip-front">
+                  <img
+                    src={data.profile.profilePhotoUrl}
+                    alt={`${data.profile.name}, developer`}
+                    className="h-full w-full object-cover"
+                    loading="eager"
+                  />
+                  <span className="profile-flip-hint">
+                    <RotateCw className="h-3.5 w-3.5" />
+                    Hover or click to view roadmap
+                  </span>
+                </span>
+                <span className="profile-flip-face profile-flip-back">
+                  <span className="mb-3 block text-left">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300">
+                      The Roadmap
+                    </span>
+                    <span className="mt-1 block text-lg font-semibold text-white">Building systems that scale</span>
+                  </span>
+                  <span className="profile-roadmap-list">
+                    {roadmap.map(([title, detail], index) => (
+                      <span
+                        key={title}
+                        className="profile-roadmap-step"
+                        style={{ animationDelay: `${index * 100}ms` }}
+                      >
+                        <span className="profile-roadmap-marker">{index + 1}</span>
+                        <span className="min-w-0 text-left">
+                          <span className="block text-xs font-semibold leading-tight text-slate-100">{title}</span>
+                          <span className="mt-0.5 block text-[10px] leading-tight text-slate-400">{detail}</span>
+                        </span>
+                      </span>
+                    ))}
+                  </span>
+                  <span className="mt-2 block text-center font-mono text-[9px] uppercase tracking-wider text-slate-500">
+                    Click to return to profile
+                  </span>
+                </span>
+              </span>
+            </button>
             <div className="flex items-center justify-between gap-4 border-t border-border px-5 py-4">
               <div>
                 <p className="text-sm font-semibold text-foreground">{data.profile.name}</p>

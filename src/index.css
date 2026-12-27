@@ -444,3 +444,154 @@ body {
   }
 }
 
+.profile-flip-scene {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 1200px;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.profile-flip-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 0.7s ease-in-out;
+}
+
+.profile-flip-scene:hover .profile-flip-inner,
+.profile-flip-scene.is-flipped .profile-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.profile-flip-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.profile-flip-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(103, 232, 249, 0.25), inset 0 0 32px rgba(34, 211, 238, 0.08);
+}
+
+.profile-flip-hint {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.78);
+  padding: 0.4rem 0.65rem;
+  color: rgb(226, 232, 240);
+  font-family: var(--app-font-mono);
+  font-size: 0.6rem;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+}
+
+.profile-flip-hint svg {
+  color: rgb(103, 232, 249);
+}
+
+.profile-flip-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform: rotateY(180deg);
+  border: 1px solid rgba(51, 65, 85, 0.95);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(34, 211, 238, 0.13), transparent 45%),
+    linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 0.99));
+  padding: clamp(0.75rem, 4vw, 1.25rem);
+  box-shadow: inset 0 0 28px rgba(34, 211, 238, 0.04);
+}
+
+.profile-roadmap-list {
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+  padding-left: 0.1rem;
+}
+
+.profile-roadmap-list::before {
+  content: "";
+  position: absolute;
+  top: 0.85rem;
+  bottom: 0.85rem;
+  left: 0.68rem;
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(34, 211, 238, 0.8), rgba(52, 211, 153, 0.35), rgba(51, 65, 85, 0.4));
+}
+
+.profile-roadmap-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.55rem;
+  opacity: 0;
+}
+
+.profile-flip-scene:hover .profile-roadmap-step,
+.profile-flip-scene.is-flipped .profile-roadmap-step {
+  animation: roadmapReveal 0.45s ease-out both;
+}
+
+.profile-roadmap-step:nth-child(even) {
+  transform: translateX(0.25rem);
+}
+
+.profile-roadmap-marker {
+  z-index: 1;
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  place-items: center;
+  border: 1px solid rgba(103, 232, 249, 0.5);
+  border-radius: 999px;
+  background: #0f172a;
+  color: rgb(103, 232, 249);
+  font-family: var(--app-font-mono);
+  font-size: 0.6rem;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.18);
+}
+
+@keyframes roadmapReveal {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-flip-inner {
+    transition: none;
+  }
+
+  .profile-roadmap-step {
+    animation: none;
+  }
+}
+

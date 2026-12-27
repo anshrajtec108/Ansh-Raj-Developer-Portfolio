@@ -37,7 +37,7 @@ export const seedData: PortfolioData = {
       category: "Backend",
       name: "Node.js & Express",
       proficiency: 85,
-      linkedProjectIds: ["p1", "p2", "p4"],
+      linkedProjectIds: ["p1", "p2", "p4", "p5"],
       linkedProofIds: ["prf2"],
       notes: "Architecting RESTful APIs, middleware pipelines, and secure authentication flows."
     },
@@ -46,7 +46,7 @@ export const seedData: PortfolioData = {
       category: "Backend",
       name: "PostgreSQL",
       proficiency: 65,
-      linkedProjectIds: ["p4"],
+      linkedProjectIds: ["p4", "p5"],
       linkedProofIds: [],
       notes: "Applied in APEXMATCH for transactional seat booking, wallet updates, and row-level locking."
     },
@@ -73,7 +73,7 @@ export const seedData: PortfolioData = {
       category: "Tools & DevOps",
       name: "Docker",
       proficiency: 70,
-      linkedProjectIds: ["p2"],
+      linkedProjectIds: ["p2", "p5"],
       linkedProofIds: ["prf3"],
       notes: "Containerizing applications for consistent development and deployment environments."
     },
@@ -82,7 +82,7 @@ export const seedData: PortfolioData = {
       category: "Currently Learning",
       name: "System Design",
       proficiency: 50,
-      linkedProjectIds: [],
+      linkedProjectIds: ["p5"],
       linkedProofIds: ["prf4"],
       notes: "Currently studying distributed systems, caching strategies, and microservices architecture."
     },
@@ -109,18 +109,18 @@ export const seedData: PortfolioData = {
       category: "Currently Learning",
       name: "Redis",
       proficiency: 25,
-      linkedProjectIds: [],
+      linkedProjectIds: ["p5"],
       linkedProofIds: [],
-      notes: "Learning caching and coordination patterns. In APEXMATCH, Redis is limited to an optional health check; idempotency is not implemented."
+      notes: "Learning caching and coordination patterns. Used as a 15-minute hot window in the distributed delayed-execution engine; APEXMATCH only uses Redis for an optional health check."
     },
     {
       id: "s11",
       category: "Currently Learning",
       name: "RabbitMQ",
       proficiency: 15,
-      linkedProjectIds: [],
+      linkedProjectIds: ["p5"],
       linkedProofIds: [],
-      notes: "Learning message-queue fundamentals; RabbitMQ is not implemented in APEXMATCH."
+      notes: "Learning message-queue fundamentals; used as the durable dispatch queue in the distributed delayed-execution engine."
     },
     {
       id: "s12",
@@ -130,9 +130,103 @@ export const seedData: PortfolioData = {
       linkedProjectIds: [],
       linkedProofIds: [],
       notes: "An area of active learning after building a strong backend engineering foundation."
+    },
+    {
+      id: "s14",
+      category: "Backend",
+      name: "Node.js",
+      proficiency: 85,
+      linkedProjectIds: ["p5"],
+      linkedProofIds: [],
+      notes: "Built the API, scheduler integration, and standalone webhook worker for a distributed delayed-execution engine."
+    },
+    {
+      id: "s15",
+      category: "Backend",
+      name: "Express.js",
+      proficiency: 85,
+      linkedProjectIds: ["p5"],
+      linkedProofIds: [],
+      notes: "Implemented REST endpoints and task ingestion using Express.js."
+    },
+    {
+      id: "s16",
+      category: "Backend",
+      name: "Lua",
+      proficiency: 40,
+      linkedProjectIds: ["p5"],
+      linkedProofIds: [],
+      notes: "Used atomic Redis Lua scripts to claim due jobs without duplicate dispatch."
+    },
+    {
+      id: "s17",
+      category: "Backend",
+      name: "Zod",
+      proficiency: 35,
+      linkedProjectIds: ["p5"],
+      linkedProofIds: [],
+      notes: "Validated incoming task payloads at the API boundary."
+    },
+    {
+      id: "s18",
+      category: "Backend",
+      name: "Pino",
+      proficiency: 35,
+      linkedProjectIds: ["p5"],
+      linkedProofIds: [],
+      notes: "Added structured application logging for the API and worker."
+    },
+    {
+      id: "s19",
+      category: "Backend",
+      name: "REST APIs",
+      proficiency: 75,
+      linkedProjectIds: ["p5"],
+      linkedProofIds: [],
+      notes: "Designed task-ingestion and status endpoints for the delayed-execution engine."
+    },
+    {
+      id: "s20",
+      category: "Backend",
+      name: "JavaScript",
+      proficiency: 85,
+      linkedProjectIds: ["p5"],
+      linkedProofIds: [],
+      notes: "Implemented the API, scheduling integrations, and worker in JavaScript."
     }
   ],
   projects: [
+    {
+      id: "p5",
+      title: "Distributed Delayed-Execution Engine",
+      slug: "distributed-delayed-execution-engine",
+      shortDescription: "Fault-tolerant distributed job scheduler and webhook execution engine built with Node.js, PostgreSQL, Redis (ZSET + Lua), and RabbitMQ.",
+      longOverview: "A fault-tolerant distributed scheduler that persists tasks in PostgreSQL, stages near-term jobs in Redis, and dispatches due work through RabbitMQ to standalone workers.",
+      problem: "A basic polling loop can lose work during server restarts, overload PostgreSQL, double-execute jobs across instances, and let slow webhooks block scheduling.",
+      solution: "PostgreSQL remains the durable source of truth, Redis provides a 15-minute ZSET hot window, an atomic Lua claim script prevents duplicate dispatch, and RabbitMQ separates scheduling from webhook delivery.",
+      techStack: ["Node.js", "Express.js", "PostgreSQL", "Redis", "Lua Scripts", "RabbitMQ", "Docker", "Zod", "Pino"],
+      keyFeatures: [
+        "Durable task ingestion with PostgreSQL as the source of truth",
+        "Redis ZSET fast path for jobs scheduled within the next 15 minutes",
+        "Atomic Lua claiming to prevent duplicate dispatch across schedulers",
+        "Durable RabbitMQ queue and standalone worker with prefetch(1)",
+        "Idempotent task creation and exponential retry backoff"
+      ],
+      securityFeatures: [],
+      screenshotUrls: [
+        `${import.meta.env.BASE_URL}projects/01-architecture.png.jpg`,
+        `${import.meta.env.BASE_URL}projects/02-crud-vs-production.png.jpg`,
+        `${import.meta.env.BASE_URL}projects/03-fast-path-flow.png.jpg`,
+        `${import.meta.env.BASE_URL}projects/04-idempotency-protection.png.jpg`,
+        `${import.meta.env.BASE_URL}projects/05-load-and-resilience.png.jpg`
+      ],
+      challenges: "Reducing live job latency while preserving durable writes, safe retries, and predictable behavior during infrastructure outages.",
+      learnings: "Keep PostgreSQL authoritative, treat Redis as a disposable hot window, use atomic claims for concurrency safety, and decouple scheduling from delivery with a durable queue.",
+      thumbnailUrl: `${import.meta.env.BASE_URL}projects/01-architecture.png.jpg`,
+      featured: true,
+      githubUrl: "https://github.com/anshrajtec108/distributed-delayed-execution-engine",
+      architectureImageUrl: `${import.meta.env.BASE_URL}projects/01-architecture.png.jpg`
+    },
     {
       id: "p4",
       title: "APEXMATCH",

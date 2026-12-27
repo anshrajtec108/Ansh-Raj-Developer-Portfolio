@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, GitBranch, ExternalLink, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
+import DelayedExecutionProject from "@/pages/DelayedExecutionProject";
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -21,6 +22,10 @@ export default function ProjectDetail() {
       document.title = `Project Not Found`;
     }
   }, [project]);
+
+  if (project?.slug === "distributed-delayed-execution-engine") {
+    return <DelayedExecutionProject />;
+  }
 
   if (!project) {
     return (

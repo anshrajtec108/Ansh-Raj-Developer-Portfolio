@@ -4,7 +4,23 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "..
 import { Badge } from "../ui/badge";
 import { Link } from "wouter";
 import { SkillCategory, ProofType } from "../../types";
-import { FileText, Award, Code, Image as ImageIcon, Link as LinkIcon, Video, Newspaper } from "lucide-react";
+import {
+  FileText,
+  Award,
+  Code,
+  Image as ImageIcon,
+  Link as LinkIcon,
+  Video,
+  Newspaper,
+  FolderOpen,
+} from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "../ui/dropdown-menu";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 
 const getProofIcon = (type: ProofType) => {
   switch (type) {
@@ -51,19 +67,27 @@ export function Skills() {
                   <Accordion type="single" collapsible className="w-full">
                     {categorySkills.map((skill) => (
                       <AccordionItem key={skill.id} value={skill.id} className="border-border">
-                        <AccordionTrigger className="hover:no-underline hover:text-primary transition-colors">
-                          <div className="flex items-center justify-between w-full pr-4">
-                            <span className="font-semibold">{skill.name}</span>
-                            {category !== "Currently Learning" && (
-                              <div className="flex gap-1 h-2 w-16 bg-muted rounded-full overflow-hidden">
-                                <div 
-                                  className="h-full bg-primary" 
-                                  style={{ width: `${skill.proficiency}%` }}
-                                />
-                              </div>
-                            )}
-                          </div>
-                        </AccordionTrigger>
+                        <div className="flex items-center gap-3">
+                          <SkillProjectLink
+                            skillName={skill.name}
+                            linkedProjectIds={skill.linkedProjectIds}
+                            projects={data.projects}
+                          />
+                          {category !== "Currently Learning" && (
+                            <div className="ml-auto flex h-2 w-16 gap-1 overflow-hidden rounded-full bg-muted">
+                              <div
+                                className="h-full bg-primary"
+                                style={{ width: `${skill.proficiency}%` }}
+                              />
+                            </div>
+                          )}
+                          <AccordionTrigger
+                            aria-label={`Show details for ${skill.name}`}
+                            className="ml-0 w-auto flex-none py-2 pl-1 pr-0 hover:no-underline"
+                          >
+                            <span className="sr-only">Show skill details</span>
+                          </AccordionTrigger>
+                        </div>
                         <AccordionContent className="text-muted-foreground pb-4 pt-2">
                           <p className="mb-6 text-sm leading-relaxed">{skill.notes}</p>
                           
@@ -123,5 +147,72 @@ export function Skills() {
         </motion.div>
       </div>
     </section>
+  );
+}
+
+
+function SkillProjectLink({
+  skillName,
+  linkedProjectIds,
+  projects,
+}: {
+  skillName: string;
+  linkedProjectIds: string[];
+  projects: ReturnType<typeof usePortfolio>["data"]["projects"];
+}) {
+  const linkedProjects = linkedProjectIds
+    .map(projectId => projects.find(project => project.id === projectId))
+    .filter((project): project is (typeof projects)[number] => Boolean(project));
+
+  if (linkedProjects.length === 0) {
+    return <span className="font-semibold">{skillName}</span>;
+  }
+
+  const projectNameList = linkedProjects.map(project => project.title).join(", ");
+  if (linkedProjects.length === 1) {
+    return (
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Link
+            href={`/projects/${linkedProjects[0].slug}`}
+            className="inline-flex min-w-0 items-center gap-2 rounded-sm font-semibold hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <span className="truncate">{skillName}</span>
+            <FolderOpen className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+          </Link>
+        </TooltipTrigger>
+        <TooltipContent>Open project: {projectNameList}</TooltipContent>
+      </Tooltip>
+    );
+  }
+
+  return (
+    <Tooltip>
+      <DropdownMenu>
+        <TooltipTrigger asChild>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              className="inline-flex min-w-0 items-center gap-2 rounded-sm text-left font-semibold hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span className="truncate">{skillName}</span>
+              <span className="shrink-0 rounded-full border border-primary/20 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-primary">
+                {linkedProjects.length}
+              </span>
+            </button>
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <DropdownMenuContent align="start">
+          {linkedProjects.map(project => (
+            <DropdownMenuItem key={project.id} asChild>
+              <Link href={`/projects/${project.slug}`} className="cursor-pointer">
+                {project.title}
+              </Link>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <TooltipContent>{`${linkedProjects.length} linked projects: ${projectNameList}`}</TooltipContent>
+    </Tooltip>
   );
 }

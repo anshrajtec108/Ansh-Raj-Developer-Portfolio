@@ -3,6 +3,7 @@ import { seedData } from '../data/seed';
 
 const STORAGE_KEY = 'portfolio:data';
 const ENGINEERING_UPGRADE_KEY = 'portfolio:migration:engineering-v1';
+const DISTRIBUTED_ENGINE_UPGRADE_KEY = 'portfolio:migration:distributed-engine-v1';
 const LOCAL_PROJECT_IMAGES: Record<string, string> = {
   'photo-1555949963-ff9fe0c870eb': 'proofs/security-audit.png',
   'photo-1551288049-bebda4e38f71': 'projects/dataviz-thumb.png',
@@ -113,6 +114,35 @@ export const loadData = (): PortfolioData => {
 
         saveData(parsed);
         localStorage.setItem(ENGINEERING_UPGRADE_KEY, 'applied');
+      }
+      if (!localStorage.getItem(DISTRIBUTED_ENGINE_UPGRADE_KEY)) {
+        const distributedEngine = seedData.projects.find(
+          project => project.slug === 'distributed-delayed-execution-engine'
+        );
+        if (distributedEngine && !parsed.projects.some(project => project.slug === distributedEngine.slug)) {
+          parsed.projects.unshift(distributedEngine);
+        }
+
+        const engineSkillIds = new Set(
+          seedData.skills
+            .filter(skill => skill.linkedProjectIds.includes('p5'))
+            .map(skill => skill.id)
+        );
+        const migratedSkillIds = new Set(parsed.skills.map(skill => skill.id));
+        parsed.skills = parsed.skills.map(skill => {
+          if (!engineSkillIds.has(skill.id) || skill.linkedProjectIds.includes('p5')) {
+            return skill;
+          }
+          return { ...skill, linkedProjectIds: [...skill.linkedProjectIds, 'p5'] };
+        });
+        parsed.skills.push(
+          ...seedData.skills.filter(skill =>
+            engineSkillIds.has(skill.id) && !migratedSkillIds.has(skill.id)
+          )
+        );
+
+        saveData(parsed);
+        localStorage.setItem(DISTRIBUTED_ENGINE_UPGRADE_KEY, 'applied');
       }
       return parsed;
     }
