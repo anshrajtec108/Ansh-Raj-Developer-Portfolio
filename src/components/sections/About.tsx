@@ -27,9 +27,11 @@ export function About() {
                 Building a strong systems foundation.
               </h3>
               <div className="prose dark:prose-invert prose-lg text-muted-foreground">
-                <p>{data.profile.summary}</p>
                 <p>
-                  My current direction is backend engineering, with distributed systems and AI engineering as the next areas I am exploring. I value clear trade-offs, reliable data flows, and learning by building.
+                  I am a backend-focused developer building APIs, data-driven applications, and fault-tolerant systems—while deepening my understanding of distributed systems, concurrency, and applied AI engineering.
+                </p>
+                <p>
+                  Alongside my studies in Computer Science (Diploma in CS; currently pursuing an online BCA), I spent two years working across real-world operations—including SAP inventory and job-work workflows in manufacturing (KEC Asian Cables, RPG Group) and SLA escalation management (Woodrock for Swiggy). That exposure taught me how real business operations, planning, and execution work under pressure, and shaped how I design reliable backend software.
                 </p>
               </div>
             </div>

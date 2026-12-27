@@ -55,9 +55,6 @@ export function Footer() {
         
         <div className="text-sm text-muted-foreground flex flex-col items-center md:items-end gap-2">
           <p>© {new Date().getFullYear()} {data.profile.name}. All rights reserved.</p>
-          <Link href="/admin/login" className="text-xs text-muted-foreground/50 hover:text-primary transition-colors">
-            Admin Login
-          </Link>
         </div>
       </div>
     </footer>

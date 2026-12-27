@@ -36,9 +36,9 @@ export function Hero() {
 
           <div className="space-y-5">
             <p className="font-mono text-sm text-primary">Hello, I’m {firstName}.</p>
-            <h1 className="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-0.045em] text-foreground md:text-7xl">
+            <h1 className="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-0.045em] text-white md:text-7xl">
               I build backend systems
-              <span className="text-muted-foreground"> and explore what comes next.</span>
+              <span className="text-cyan-300"> and explore what comes next.</span>
             </h1>
             <p className="max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
               {data.profile.headline}

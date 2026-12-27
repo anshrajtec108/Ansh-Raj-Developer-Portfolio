@@ -2,7 +2,8 @@ import { usePortfolio } from "../../contexts/PortfolioContext";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Badge } from "../ui/badge";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, GitBranch } from "lucide-react";
+import { earlierProjects } from "../../data/earlierProjects";
 
 export function Projects() {
   const { data } = usePortfolio();
@@ -84,6 +85,57 @@ export function Projects() {
               </motion.div>
             ))}
           </div>
+
+          <section id="earlier-foundations" className="mt-24">
+            <div className="mb-8 max-w-3xl">
+              <h3 className="font-mono text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">
+                Earlier Full-Stack Foundations
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+                Pure-code MERN & security applications built during my learning phase before transitioning to distributed backend systems. Shown without cover images using a clean text-first card layout.
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {earlierProjects.map(project => (
+                <article
+                  id={project.id}
+                  key={project.id}
+                  className="flex min-w-0 flex-col rounded-2xl border border-[#334155] bg-[#0f172a] p-5 sm:p-6"
+                >
+                  <span className="mb-4 w-fit rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-cyan-200">
+                    {project.badge}
+                  </span>
+                  <h3 className="text-lg font-semibold leading-snug text-white sm:text-xl">
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-300">
+                    {project.description}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.techStack.map(technology => (
+                      <Badge
+                        key={technology}
+                        variant="outline"
+                        className="border-[#334155] bg-[#1e293b] px-2 py-0.5 text-[10px] text-slate-300"
+                      >
+                        {technology}
+                      </Badge>
+                    ))}
+                  </div>
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex w-fit items-center gap-2 rounded-lg border border-[#334155] bg-[#1e293b] px-3 py-2 text-sm font-medium text-slate-100 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+                  >
+                    <GitBranch className="h-4 w-4" />
+                    GitHub
+                  </a>
+                </article>
+              ))}
+            </div>
+          </section>
         </motion.div>
       </div>
     </section>

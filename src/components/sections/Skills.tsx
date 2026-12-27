@@ -1,9 +1,10 @@
 import { usePortfolio } from "../../contexts/PortfolioContext";
+import { earlierProjects } from "../../data/earlierProjects";
 import { motion } from "framer-motion";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion";
 import { Badge } from "../ui/badge";
 import { Link } from "wouter";
-import { SkillCategory, ProofType } from "../../types";
+import { SkillCategory, type Project, type ProofType } from "../../types";
 import {
   FileText,
   Award,
@@ -13,6 +14,7 @@ import {
   Video,
   Newspaper,
   FolderOpen,
+  ChevronDown,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -22,23 +24,68 @@ import {
 } from "../ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 
+interface SkillProjectTarget {
+  id: string;
+  title: string;
+  href: string;
+  external: boolean;
+}
+
 const getProofIcon = (type: ProofType) => {
   switch (type) {
-    case 'document': return <FileText className="h-4 w-4" />;
-    case 'certificate': return <Award className="h-4 w-4" />;
-    case 'code': return <Code className="h-4 w-4" />;
-    case 'screenshot': return <ImageIcon className="h-4 w-4" />;
-    case 'link': return <LinkIcon className="h-4 w-4" />;
-    case 'video': return <Video className="h-4 w-4" />;
-    case 'article': return <Newspaper className="h-4 w-4" />;
+    case "document": return <FileText className="h-4 w-4" />;
+    case "certificate": return <Award className="h-4 w-4" />;
+    case "code": return <Code className="h-4 w-4" />;
+    case "screenshot": return <ImageIcon className="h-4 w-4" />;
+    case "link": return <LinkIcon className="h-4 w-4" />;
+    case "video": return <Video className="h-4 w-4" />;
+    case "article": return <Newspaper className="h-4 w-4" />;
     default: return <FileText className="h-4 w-4" />;
   }
 };
 
+const skillOrder: Record<SkillCategory, string[]> = {
+  "Backend & Data": [
+    "Node.js",
+    "Express.js",
+    "PostgreSQL",
+    "MongoDB",
+    "MySQL",
+    "Redis",
+    "RabbitMQ",
+    "Lua",
+    "REST APIs",
+    "Zod",
+    "Pino",
+    "Socket.io",
+    "JWT",
+  ],
+  "Frontend (Foundational)": ["React.js", "Tailwind CSS", "Redux Toolkit"],
+  "Tools & DevOps": ["Docker", "Git & GitHub"],
+  "Currently Learning": ["System Design", "Python", "FastAPI", "AI Engineering (LLMs, RAG)"],
+};
+
+const resolveSkillProjects = (ids: string[], projects: Project[]): SkillProjectTarget[] =>
+  ids.flatMap<SkillProjectTarget>(id => {
+    const project = projects.find(item => item.id === id);
+    if (project) {
+      return [{ id: project.id, title: project.title, href: `/projects/${project.slug}`, external: false }];
+    }
+
+    const earlierProject = earlierProjects.find(item => item.id === id);
+    return earlierProject
+      ? [{ id: earlierProject.id, title: earlierProject.title, href: earlierProject.githubUrl, external: true }]
+      : [];
+  });
+
 export function Skills() {
   const { data } = usePortfolio();
-
-  const categories: SkillCategory[] = ["Backend", "Tools & DevOps", "Currently Learning", "Frontend"];
+  const categories: SkillCategory[] = [
+    "Backend & Data",
+    "Frontend (Foundational)",
+    "Tools & DevOps",
+    "Currently Learning",
+  ];
 
   return (
     <section id="skills" className="section-surface py-24 bg-background">
@@ -56,89 +103,91 @@ export function Skills() {
             <div className="h-px bg-border flex-1" />
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
-            {categories.map((category) => {
-              const categorySkills = data.skills.filter(s => s.category === category);
+          <div className="grid gap-12 md:grid-cols-2">
+            {categories.map(category => {
+              const categorySkills = data.skills
+                .filter(skill => skill.category === category)
+                .sort((a, b) => skillOrder[category].indexOf(a.name) - skillOrder[category].indexOf(b.name));
               if (categorySkills.length === 0) return null;
 
               return (
                 <div key={category} className="space-y-6">
-                  <h3 className="text-xl font-bold text-foreground border-b border-border pb-2">{category}</h3>
+                  <h3 className="border-b border-border pb-2 text-xl font-bold text-foreground">{category}</h3>
                   <Accordion type="single" collapsible className="w-full">
-                    {categorySkills.map((skill) => (
-                      <AccordionItem key={skill.id} value={skill.id} className="border-border">
-                        <div className="flex items-center gap-3">
-                          <SkillProjectLink
-                            skillName={skill.name}
-                            linkedProjectIds={skill.linkedProjectIds}
-                            projects={data.projects}
-                          />
-                          {category !== "Currently Learning" && (
-                            <div className="ml-auto flex h-2 w-16 gap-1 overflow-hidden rounded-full bg-muted">
-                              <div
-                                className="h-full bg-primary"
-                                style={{ width: `${skill.proficiency}%` }}
-                              />
-                            </div>
-                          )}
-                          <AccordionTrigger
-                            aria-label={`Show details for ${skill.name}`}
-                            className="ml-0 w-auto flex-none py-2 pl-1 pr-0 hover:no-underline"
-                          >
-                            <span className="sr-only">Show skill details</span>
-                          </AccordionTrigger>
-                        </div>
-                        <AccordionContent className="text-muted-foreground pb-4 pt-2">
-                          <p className="mb-6 text-sm leading-relaxed">{skill.notes}</p>
-                          
-                          <div className="space-y-6">
-                            {skill.linkedProofIds && skill.linkedProofIds.length > 0 && (
-                              <div className="space-y-3">
-                                <p className="text-xs font-mono text-foreground uppercase tracking-wider">Evidence & Proofs:</p>
-                                <div className="grid gap-2">
-                                  {skill.linkedProofIds.map(proofId => {
-                                    const proof = data.proofs?.find(p => p.id === proofId);
-                                    if (!proof) return null;
-                                    return (
-                                      <Link key={proof.id} href={`/proofs/${proof.slug}`}>
-                                        <div className="flex items-start gap-3 p-3 rounded-lg border border-border bg-card hover:border-primary/50 hover:bg-accent/50 transition-colors cursor-pointer group">
-                                          <div className="p-2 rounded-md bg-primary/10 text-primary shrink-0 group-hover:scale-110 transition-transform">
-                                            {getProofIcon(proof.type)}
-                                          </div>
-                                          <div className="flex-1 min-w-0">
-                                            <p className="text-sm font-semibold text-foreground truncate">{proof.title}</p>
-                                            <p className="text-xs text-muted-foreground truncate">{proof.shortDescription}</p>
-                                          </div>
-                                        </div>
-                                      </Link>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            )}
-
-                            {skill.linkedProjectIds.length > 0 && (
-                              <div className="space-y-3">
-                                <p className="text-xs font-mono text-foreground uppercase tracking-wider">Applied In Projects:</p>
-                                <div className="flex flex-wrap gap-2">
-                                  {skill.linkedProjectIds.map(projectId => {
-                                    const project = data.projects.find(p => p.id === projectId);
-                                    if (!project) return null;
-                                    return (
-                                      <Link key={project.id} href={`/projects/${project.slug}`}>
-                                        <Badge variant="secondary" className="hover:bg-primary hover:text-primary-foreground cursor-pointer transition-colors">
-                                          {project.title}
-                                        </Badge>
-                                      </Link>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            )}
+                    {categorySkills.map(skill => {
+                      const linkedProjects = resolveSkillProjects(skill.linkedProjectIds, data.projects);
+                      return (
+                        <AccordionItem key={skill.id} value={skill.id} className="border-border">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <SkillProjectLink skillName={skill.name} linkedProjects={linkedProjects} />
+                            <AccordionTrigger
+                              aria-label={`Show details for ${skill.name}`}
+                              className="ml-auto w-auto flex-none py-2 pl-1 pr-0 hover:no-underline"
+                            >
+                              <span className="sr-only">Show skill details</span>
+                            </AccordionTrigger>
                           </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                    ))}
+                          <AccordionContent className="pb-4 pt-2 text-muted-foreground">
+                            <p className="mb-6 text-sm leading-relaxed">{skill.notes}</p>
+
+                            <div className="space-y-6">
+                              {skill.linkedProofIds.length > 0 && (
+                                <div className="space-y-3">
+                                  <p className="text-xs font-mono uppercase tracking-wider text-foreground">Evidence & Proofs:</p>
+                                  <div className="grid gap-2">
+                                    {skill.linkedProofIds.map(proofId => {
+                                      const proof = data.proofs.find(item => item.id === proofId);
+                                      if (!proof) return null;
+                                      return (
+                                        <Link key={proof.id} href={`/proofs/${proof.slug}`}>
+                                          <div className="group flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-accent/50">
+                                            <div className="shrink-0 rounded-md bg-primary/10 p-2 text-primary transition-transform group-hover:scale-110">
+                                              {getProofIcon(proof.type)}
+                                            </div>
+                                            <div className="min-w-0 flex-1">
+                                              <p className="truncate text-sm font-semibold text-foreground">{proof.title}</p>
+                                              <p className="truncate text-xs text-muted-foreground">{proof.shortDescription}</p>
+                                            </div>
+                                          </div>
+                                        </Link>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              )}
+
+                              {linkedProjects.length > 0 && (
+                                <div className="space-y-3">
+                                  <p className="text-xs font-mono uppercase tracking-wider text-foreground">Applied In Projects:</p>
+                                  <div className="flex flex-wrap gap-2">
+                                    {linkedProjects.map(project => (
+                                      project.external ? (
+                                        <a
+                                          key={project.id}
+                                          href={project.href}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                        >
+                                          <Badge variant="secondary" className="cursor-pointer transition-colors hover:bg-primary hover:text-primary-foreground">
+                                            {project.title}
+                                          </Badge>
+                                        </a>
+                                      ) : (
+                                        <Link key={project.id} href={project.href}>
+                                          <Badge variant="secondary" className="cursor-pointer transition-colors hover:bg-primary hover:text-primary-foreground">
+                                            {project.title}
+                                          </Badge>
+                                        </Link>
+                                      )
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      );
+                    })}
                   </Accordion>
                 </div>
               );
@@ -150,36 +199,47 @@ export function Skills() {
   );
 }
 
-
 function SkillProjectLink({
   skillName,
-  linkedProjectIds,
-  projects,
+  linkedProjects,
 }: {
   skillName: string;
-  linkedProjectIds: string[];
-  projects: ReturnType<typeof usePortfolio>["data"]["projects"];
+  linkedProjects: SkillProjectTarget[];
 }) {
-  const linkedProjects = linkedProjectIds
-    .map(projectId => projects.find(project => project.id === projectId))
-    .filter((project): project is (typeof projects)[number] => Boolean(project));
-
   if (linkedProjects.length === 0) {
     return <span className="font-semibold">{skillName}</span>;
   }
 
   const projectNameList = linkedProjects.map(project => project.title).join(", ");
+  const label = (
+    <>
+      <span className="truncate">{skillName}</span>
+      <FolderOpen className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+    </>
+  );
+
   if (linkedProjects.length === 1) {
+    const project = linkedProjects[0];
     return (
       <Tooltip>
         <TooltipTrigger asChild>
-          <Link
-            href={`/projects/${linkedProjects[0].slug}`}
-            className="inline-flex min-w-0 items-center gap-2 rounded-sm font-semibold hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <span className="truncate">{skillName}</span>
-            <FolderOpen className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-          </Link>
+          {project.external ? (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-w-0 items-center gap-2 rounded-sm font-semibold hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {label}
+            </a>
+          ) : (
+            <Link
+              href={project.href}
+              className="inline-flex min-w-0 items-center gap-2 rounded-sm font-semibold hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {label}
+            </Link>
+          )}
         </TooltipTrigger>
         <TooltipContent>Open project: {projectNameList}</TooltipContent>
       </Tooltip>
@@ -195,24 +255,26 @@ function SkillProjectLink({
               type="button"
               className="inline-flex min-w-0 items-center gap-2 rounded-sm text-left font-semibold hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="truncate">{skillName}</span>
-              <span className="shrink-0 rounded-full border border-primary/20 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-primary">
-                {linkedProjects.length}
-              </span>
+              {label}
+              <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
             </button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
         <DropdownMenuContent align="start">
           {linkedProjects.map(project => (
             <DropdownMenuItem key={project.id} asChild>
-              <Link href={`/projects/${project.slug}`} className="cursor-pointer">
-                {project.title}
-              </Link>
+              {project.external ? (
+                <a href={project.href} target="_blank" rel="noopener noreferrer">
+                  {project.title}
+                </a>
+              ) : (
+                <Link href={project.href}>{project.title}</Link>
+              )}
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
-      <TooltipContent>{`${linkedProjects.length} linked projects: ${projectNameList}`}</TooltipContent>
+      <TooltipContent>Projects using this skill: {projectNameList}</TooltipContent>
     </Tooltip>
   );
 }

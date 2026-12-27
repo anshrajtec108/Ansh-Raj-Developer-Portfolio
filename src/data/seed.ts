@@ -4,11 +4,11 @@ export const seedData: PortfolioData = {
   profile: {
     name: "Ansh Raj",
     headline: "Backend Engineering · Distributed Systems · AI Engineering",
-    summary: "BCA student focused on backend engineering. I build APIs and data-driven applications while deepening my understanding of concurrency, distributed systems, and AI engineering.",
+    summary: "I am a backend-focused developer building APIs, data-driven applications, and fault-tolerant systems—while deepening my understanding of distributed systems, concurrency, and applied AI engineering.",
     location: "Mysuru, Karnataka, India",
     email: "anshraj108.er@gmail.com",
     phone: "+91 8618009739",
-    linkedin: "https://www.linkedin.com/in/anshraj108",
+    linkedin: "https://www.linkedin.com/in/anshraj108/",
     github: "https://github.com/anshrajtec108",
     profilePhotoUrl: `${import.meta.env.BASE_URL}ansh-raj.jpg`,
     resumeUrl: "#",
@@ -16,46 +16,53 @@ export const seedData: PortfolioData = {
   skills: [
     {
       id: "s1",
-      category: "Frontend",
+      category: "Frontend (Foundational)",
       name: "React.js",
-      proficiency: 90,
-      linkedProjectIds: ["p1", "p2", "p3"],
-      linkedProofIds: ["prf1"],
+      linkedProjectIds: ["earlier-messaging-app", "earlier-stemhub", "earlier-voting"],
+      linkedProofIds: [],
       notes: "Extensive experience building responsive, complex SPAs using hooks, context, and custom state management."
     },
     {
       id: "s2",
-      category: "Frontend",
+      category: "Frontend (Foundational)",
       name: "Tailwind CSS",
-      proficiency: 95,
-      linkedProjectIds: ["p1", "p2", "p3"],
+      linkedProjectIds: ["earlier-messaging-app", "earlier-stemhub"],
       linkedProofIds: [],
       notes: "Fluent in utility-first CSS for rapid, scalable UI development and design system implementation."
     },
     {
       id: "s3",
-      category: "Backend",
-      name: "Node.js & Express",
-      proficiency: 85,
-      linkedProjectIds: ["p1", "p2", "p4", "p5"],
+      category: "Backend & Data",
+      name: "Node.js",
+      linkedProjectIds: [
+        "p5",
+        "p4",
+        "earlier-messaging-app",
+        "earlier-stemhub",
+        "earlier-ecommerce",
+        "earlier-voting",
+      ],
       linkedProofIds: ["prf2"],
       notes: "Architecting RESTful APIs, middleware pipelines, and secure authentication flows."
     },
     {
       id: "s13",
-      category: "Backend",
+      category: "Backend & Data",
       name: "PostgreSQL",
-      proficiency: 65,
       linkedProjectIds: ["p4", "p5"],
       linkedProofIds: [],
       notes: "Applied in APEXMATCH for transactional seat booking, wallet updates, and row-level locking."
     },
     {
       id: "s4",
-      category: "Backend",
+      category: "Backend & Data",
       name: "MongoDB",
-      proficiency: 80,
-      linkedProjectIds: ["p1", "p2"],
+      linkedProjectIds: [
+        "earlier-messaging-app",
+        "earlier-stemhub",
+        "earlier-ecommerce",
+        "earlier-voting",
+      ],
       linkedProofIds: [],
       notes: "Designing NoSQL schemas, writing aggregation pipelines, and indexing for performance."
     },
@@ -63,8 +70,14 @@ export const seedData: PortfolioData = {
       id: "s5",
       category: "Tools & DevOps",
       name: "Git & GitHub",
-      proficiency: 85,
-      linkedProjectIds: ["p1", "p2", "p3"],
+      linkedProjectIds: [
+        "p4",
+        "p5",
+        "earlier-messaging-app",
+        "earlier-stemhub",
+        "earlier-ecommerce",
+        "earlier-voting",
+      ],
       linkedProofIds: [],
       notes: "Version control, branching strategies, and collaborative workflow management."
     },
@@ -72,25 +85,22 @@ export const seedData: PortfolioData = {
       id: "s6",
       category: "Tools & DevOps",
       name: "Docker",
-      proficiency: 70,
-      linkedProjectIds: ["p2", "p5"],
-      linkedProofIds: ["prf3"],
+      linkedProjectIds: ["p5", "earlier-ecommerce"],
+      linkedProofIds: [],
       notes: "Containerizing applications for consistent development and deployment environments."
     },
     {
       id: "s7",
       category: "Currently Learning",
       name: "System Design",
-      proficiency: 50,
-      linkedProjectIds: ["p5"],
-      linkedProofIds: ["prf4"],
+      linkedProjectIds: [],
+      linkedProofIds: [],
       notes: "Currently studying distributed systems, caching strategies, and microservices architecture."
     },
     {
       id: "s8",
       category: "Currently Learning",
       name: "Python",
-      proficiency: 40,
       linkedProjectIds: [],
       linkedProofIds: [],
       notes: "Learning Python as a foundation for backend automation and future AI engineering work."
@@ -99,100 +109,112 @@ export const seedData: PortfolioData = {
       id: "s9",
       category: "Currently Learning",
       name: "FastAPI",
-      proficiency: 25,
       linkedProjectIds: [],
       linkedProofIds: [],
       notes: "Exploring Python API development; not presented as an implemented portfolio project."
     },
     {
       id: "s10",
-      category: "Currently Learning",
+      category: "Backend & Data",
       name: "Redis",
-      proficiency: 25,
-      linkedProjectIds: ["p5"],
+      linkedProjectIds: ["p5", "p4"],
       linkedProofIds: [],
-      notes: "Learning caching and coordination patterns. Used as a 15-minute hot window in the distributed delayed-execution engine; APEXMATCH only uses Redis for an optional health check."
+      notes: "Used as a 15-minute hot window in the distributed delayed-execution engine and an optional health check in APEXMATCH."
     },
     {
       id: "s11",
-      category: "Currently Learning",
+      category: "Backend & Data",
       name: "RabbitMQ",
-      proficiency: 15,
       linkedProjectIds: ["p5"],
       linkedProofIds: [],
-      notes: "Learning message-queue fundamentals; used as the durable dispatch queue in the distributed delayed-execution engine."
+      notes: "Used as the durable dispatch queue in the distributed delayed-execution engine."
     },
     {
       id: "s12",
       category: "Currently Learning",
-      name: "AI Engineering",
-      proficiency: 15,
+      name: "AI Engineering (LLMs, RAG)",
       linkedProjectIds: [],
       linkedProofIds: [],
       notes: "An area of active learning after building a strong backend engineering foundation."
     },
     {
       id: "s14",
-      category: "Backend",
-      name: "Node.js",
-      proficiency: 85,
-      linkedProjectIds: ["p5"],
-      linkedProofIds: [],
-      notes: "Built the API, scheduler integration, and standalone webhook worker for a distributed delayed-execution engine."
-    },
-    {
-      id: "s15",
-      category: "Backend",
+      category: "Backend & Data",
       name: "Express.js",
-      proficiency: 85,
-      linkedProjectIds: ["p5"],
+      linkedProjectIds: [
+        "p5",
+        "p4",
+        "earlier-messaging-app",
+        "earlier-stemhub",
+        "earlier-ecommerce",
+        "earlier-voting",
+      ],
       linkedProofIds: [],
       notes: "Implemented REST endpoints and task ingestion using Express.js."
     },
     {
       id: "s16",
-      category: "Backend",
+      category: "Backend & Data",
       name: "Lua",
-      proficiency: 40,
       linkedProjectIds: ["p5"],
       linkedProofIds: [],
       notes: "Used atomic Redis Lua scripts to claim due jobs without duplicate dispatch."
     },
     {
       id: "s17",
-      category: "Backend",
+      category: "Backend & Data",
       name: "Zod",
-      proficiency: 35,
       linkedProjectIds: ["p5"],
       linkedProofIds: [],
       notes: "Validated incoming task payloads at the API boundary."
     },
     {
       id: "s18",
-      category: "Backend",
+      category: "Backend & Data",
       name: "Pino",
-      proficiency: 35,
       linkedProjectIds: ["p5"],
       linkedProofIds: [],
       notes: "Added structured application logging for the API and worker."
     },
     {
       id: "s19",
-      category: "Backend",
+      category: "Backend & Data",
       name: "REST APIs",
-      proficiency: 75,
-      linkedProjectIds: ["p5"],
+      linkedProjectIds: ["p5", "p4"],
       linkedProofIds: [],
       notes: "Designed task-ingestion and status endpoints for the delayed-execution engine."
     },
     {
       id: "s20",
-      category: "Backend",
-      name: "JavaScript",
-      proficiency: 85,
-      linkedProjectIds: ["p5"],
+      category: "Backend & Data",
+      name: "JWT",
+      linkedProjectIds: ["p4", "earlier-messaging-app", "earlier-stemhub"],
       linkedProofIds: [],
-      notes: "Implemented the API, scheduling integrations, and worker in JavaScript."
+      notes: "Used for authentication in APEXMATCH and the earlier messaging and video applications."
+    },
+    {
+      id: "s21",
+      category: "Backend & Data",
+      name: "MySQL",
+      linkedProjectIds: ["earlier-ecommerce"],
+      linkedProofIds: [],
+      notes: "Used alongside MongoDB in the cybersecurity-focused freelance e-commerce application."
+    },
+    {
+      id: "s22",
+      category: "Backend & Data",
+      name: "Socket.io",
+      linkedProjectIds: ["earlier-messaging-app"],
+      linkedProofIds: [],
+      notes: "Powered real-time messaging in the earlier full-stack chat application."
+    },
+    {
+      id: "s23",
+      category: "Frontend (Foundational)",
+      name: "Redux Toolkit",
+      linkedProjectIds: ["earlier-messaging-app", "earlier-stemhub"],
+      linkedProofIds: [],
+      notes: "Managed application state in the earlier messaging and video applications."
     }
   ],
   projects: [
@@ -273,156 +295,25 @@ export const seedData: PortfolioData = {
         "Consider RabbitMQ for asynchronous workflows if the system needs them."
       ]
     },
-    {
-      id: "p1",
-      title: "SecureAuth Sentinel",
-      slug: "secure-auth-sentinel",
-      shortDescription: "A robust authentication and identity management microservice.",
-      longOverview: "SecureAuth Sentinel is a comprehensive authentication service designed to be plugged into any MERN stack application. It handles user registration, login, JWT-based session management, password resets, and role-based access control (RBAC).",
-      problem: "Many applications struggle with implementing secure, scalable authentication from scratch, often leaving vulnerabilities like weak password storage or insecure token handling.",
-      solution: "Built a dedicated service using Node.js, Express, and MongoDB. Implemented bcrypt for password hashing, HTTP-only cookies for JWT storage to prevent XSS, and rate limiting to thwart brute-force attacks.",
-      techStack: ["Node.js", "Express", "MongoDB", "React", "Tailwind CSS", "JWT"],
-      keyFeatures: [
-        "User Registration & Login with secure password hashing",
-        "Role-Based Access Control (Admin, User)",
-        "JWT Session Management via HTTP-only cookies",
-        "Password Reset flow with expiring tokens"
-      ],
-      securityFeatures: [
-        "Rate limiting on auth routes",
-        "Protection against XSS via HTTP-only cookies",
-        "CSRF protection headers",
-        "Helmet.js for securing HTTP headers"
-      ],
-      screenshotUrls: [
-        `${import.meta.env.BASE_URL}proofs/security-audit.png`,
-        `${import.meta.env.BASE_URL}projects/auth-thumb.png`
-      ],
-      challenges: "Balancing security with user experience, particularly around token expiration and silent refreshes without compromising the security model.",
-      learnings: "Deepened understanding of web security vulnerabilities (OWASP Top 10) and practical mitigation strategies in Node.js environments.",
-      thumbnailUrl: `${import.meta.env.BASE_URL}projects/auth-thumb.png`,
-      featured: true
-    },
-    {
-      id: "p2",
-      title: "NexStore Engine",
-      slug: "nexstore-engine",
-      shortDescription: "A headless e-commerce backend and admin dashboard.",
-      longOverview: "NexStore Engine provides a powerful backend API for managing products, inventory, orders, and customers, accompanied by a React-based admin dashboard for store managers.",
-      problem: "E-commerce platforms often become monolithic and hard to scale. Store owners need flexible tools to manage their inventory across multiple storefronts.",
-      solution: "Developed a RESTful API using Express and MongoDB to handle core e-commerce logic, decoupled from the frontend. Built a responsive admin dashboard using React and Tailwind to consume this API.",
-      techStack: ["React", "Node.js", "Express", "MongoDB", "Redux Toolkit", "Stripe API"],
-      keyFeatures: [
-        "Product & Inventory Management",
-        "Order processing pipeline",
-        "Customer management and order history",
-        "Sales analytics dashboard"
-      ],
-      securityFeatures: [
-        "Secure payment processing integration (Stripe)",
-        "Data validation and sanitization using Joi",
-        "Admin-only route protection"
-      ],
-      screenshotUrls: [
-        `${import.meta.env.BASE_URL}projects/store-thumb.png`
-      ],
-      challenges: "Designing a flexible database schema to handle variable product attributes and variants (e.g., sizes, colors).",
-      learnings: "Gained experience in complex MongoDB aggregation pipelines for reporting and handling third-party API integrations like Stripe.",
-      thumbnailUrl: `${import.meta.env.BASE_URL}projects/store-thumb.png`,
-      featured: true
-    },
-    {
-      id: "p3",
-      title: "DataViz Pro",
-      slug: "dataviz-pro",
-      shortDescription: "Interactive data visualization dashboard for business metrics.",
-      longOverview: "A frontend-heavy application that consumes complex datasets and renders them into interactive, readable charts and graphs for business intelligence.",
-      problem: "Raw data is difficult to interpret for business stakeholders. They need immediate visual feedback to make informed decisions.",
-      solution: "Utilized React and Recharts to build a dynamic dashboard. Implemented complex state management to allow users to filter, sort, and drill down into the data in real-time.",
-      techStack: ["React", "TypeScript", "Tailwind CSS", "Recharts", "Framer Motion"],
-      keyFeatures: [
-        "Interactive line, bar, and pie charts",
-        "Real-time data filtering and date-range selection",
-        "Export reports to PDF/CSV",
-        "Customizable dashboard layout"
-      ],
-      securityFeatures: [],
-      screenshotUrls: [
-        `${import.meta.env.BASE_URL}projects/dataviz-thumb.png`
-      ],
-      challenges: "Optimizing render performance when handling and animating large datasets (10,000+ records) on the client side.",
-      learnings: "Mastered React performance optimization techniques including useMemo, useCallback, and windowing/virtualization.",
-      thumbnailUrl: `${import.meta.env.BASE_URL}projects/dataviz-thumb.png`,
-      featured: true
-    }
   ],
   certifications: [
     {
       id: "c1",
-      slug: "full-stack-web-development",
-      title: "Full Stack Web Development",
-      issuer: "Udemy",
-      date: "2023-08",
-      shortDescription: "Comprehensive training in MERN stack development.",
-      thumbnailUrl: `${import.meta.env.BASE_URL}proofs/c1-thumb.png`,
-      fullImageUrl: `${import.meta.env.BASE_URL}proofs/c1-full.png`,
-      whatLearned: "Learned how to build modern web applications from scratch using MongoDB, Express, React, and Node.js. Covered RESTful APIs, React hooks, state management, and deployment strategies.",
-      skillsGained: ["React", "Node.js", "Express", "MongoDB", "REST APIs"],
-      application: "I can now architect and implement end-to-end full stack web applications with proper separation of concerns and scalable backend services.",
-      relatedProblems: ["Building scalable APIs", "Creating responsive SPAs", "Managing application state"],
-      relatedProjectIds: ["p1", "p2"],
-      futureLearningPlan: "Explore Next.js for server-side rendering and static site generation.",
-      verificationUrl: "https://udemy.com"
-    },
-    {
-      id: "c2",
-      slug: "advanced-react-patterns",
-      title: "Advanced React Patterns",
-      issuer: "Frontend Masters",
-      date: "2024-01",
-      shortDescription: "Deep dive into advanced React concepts and performance.",
-      thumbnailUrl: `${import.meta.env.BASE_URL}proofs/c2-thumb.png`,
-      fullImageUrl: `${import.meta.env.BASE_URL}proofs/c2-full.png`,
-      whatLearned: "Mastered complex React patterns like compound components, render props, and custom hooks. Learned advanced performance optimization techniques.",
-      skillsGained: ["React Performance", "Design Patterns", "Custom Hooks", "State Management"],
-      application: "I apply these patterns to create reusable, maintainable, and highly performant UI components for complex applications.",
-      relatedProblems: ["Optimizing large React apps", "Building scalable component libraries", "Managing complex component state"],
-      relatedProjectIds: ["p3"],
-      futureLearningPlan: "Dive deeper into concurrent React features and React Server Components.",
-      verificationUrl: "https://frontendmasters.com"
-    },
-    {
-      id: "c3",
-      slug: "backend-api-security",
-      title: "Backend API Security",
-      issuer: "Meta",
-      date: "2024-04",
-      shortDescription: "Specialized training in securing REST APIs and backend services.",
-      thumbnailUrl: `${import.meta.env.BASE_URL}proofs/c3-thumb.png`,
-      fullImageUrl: `${import.meta.env.BASE_URL}proofs/c3-full.png`,
-      whatLearned: "Learned advanced techniques for securing backend APIs against common vulnerabilities like SQL injection, XSS, CSRF, and DDoS. Covered JWT implementation, OAuth2, and secure deployment practices.",
-      skillsGained: ["API Security", "JWT", "OAuth2", "Rate Limiting", "Web Security"],
-      application: "I implement robust security measures in all my backend projects, ensuring data integrity and protecting against common attack vectors.",
-      relatedProblems: ["Securing user authentication", "Preventing injection attacks", "Implementing rate limiting"],
-      relatedProjectIds: ["p1"],
-      futureLearningPlan: "Explore zero-trust architecture and specialized security auditing tools.",
-      verificationUrl: "https://coursera.org"
+      slug: "javascript-hackerrank",
+      title: "JavaScript",
+      issuer: "HackerRank",
+      shortDescription: "Verified problem-solving and core JavaScript certification.",
+      fullImageUrl: `${import.meta.env.BASE_URL}proofs/javascript_basic%20certificate.pdf`,
+      proofUrl: `${import.meta.env.BASE_URL}proofs/javascript_basic%20certificate.pdf`,
+      whatLearned: "Verified problem-solving and core JavaScript certification.",
+      skillsGained: ["JavaScript"],
+      application: "Apply core JavaScript concepts when solving programming problems and building applications.",
+      relatedProblems: [],
+      relatedProjectIds: [],
+      futureLearningPlan: "Continue strengthening JavaScript fundamentals through practical project work."
     }
   ],
   proofs: [
-    {
-      id: "prf1",
-      title: "Advanced React Patterns - Certification",
-      slug: "advanced-react-patterns-cert",
-      type: "certificate",
-      shortDescription: "Official completion certificate for Advanced React Patterns course.",
-      description: "This certification validates comprehensive knowledge in advanced React patterns including compound components, render props, custom hooks, and state reducer patterns.",
-      imageUrl: `${import.meta.env.BASE_URL}proofs/aws-cert.png`,
-      tags: ["React", "Frontend", "Certification"],
-      date: "2024-01",
-      issuer: "Frontend Masters",
-      linkedProjectIds: ["p3"]
-    },
     {
       id: "prf2",
       title: "JWT Authentication Implementation",
@@ -457,7 +348,7 @@ export const requireAuth = (req: Request, res: Response, next: NextFunction) => 
 };`,
       tags: ["Security", "Node.js", "JWT", "Backend"],
       date: "2023-11",
-      linkedProjectIds: ["p1"]
+      linkedProjectIds: ["p4"]
     },
     {
       id: "prf3",
@@ -470,100 +361,10 @@ export const requireAuth = (req: Request, res: Response, next: NextFunction) => 
       documentUrl: "#",
       tags: ["Architecture", "System Design", "Docker"],
       date: "2024-02",
-      linkedProjectIds: ["p1", "p2"]
-    },
-    {
-      id: "prf4",
-      title: "Security Audit Report Dashboard",
-      slug: "security-audit-dashboard",
-      type: "screenshot",
-      shortDescription: "Screenshot from a custom security audit dashboard I developed.",
-      description: "This screenshot highlights a real-time security audit dashboard, tracking vulnerability metrics, active threats, and system compliance scores across multiple environments.",
-      imageUrl: `${import.meta.env.BASE_URL}proofs/security-audit.png`,
-      tags: ["Security", "UI/UX", "Dashboard"],
-      date: "2024-03",
       linkedProjectIds: []
     }
   ],
   engineeringNotes: [
-    {
-      id: "en1",
-      slug: "ticket-booking-system",
-      title: "Ticket Booking: Reservation Design Exploration",
-      summary: "Comparing approaches to prevent double bookings in a high-demand ticketing system.",
-      highlight: "A design exploration, not a description of APEXMATCH's implementation.",
-      tags: ["System Design", "Concurrency", "Backend"],
-      thoughtProcess: "When designing a ticket booking system, the primary challenge is handling concurrent requests for the same seat. We need to ensure that two users cannot book the same seat simultaneously (double booking) while also maintaining a fast and responsive user experience. If a user selects a seat, we need to temporarily reserve it while they complete the payment process. If they abandon the payment, the seat should become available again. I considered several approaches ranging from strict database locks to distributed caching strategies.",
-      approaches: [
-        {
-          id: "app1",
-          title: "Approach 1 — Database-level pessimistic locking",
-          description: "Using SQL `SELECT ... FOR UPDATE` to lock the seat row during the transaction.",
-          pros: ["Guaranteed consistency", "Simple to implement at the DB level"],
-          cons: ["High contention can cause database bottlenecks", "Transactions held open during user payment flow (which is slow)", "Risk of deadlocks"]
-        },
-        {
-          id: "app2",
-          title: "Approach 2 — Optimistic locking with version columns",
-          description: "Adding a `version` column to the seat table. Updates only succeed if the version hasn't changed.",
-          pros: ["No database locks held during read", "Better scalability than pessimistic locking"],
-          cons: ["High failure rate for concurrent users competing for popular seats", "Requires complex retry logic on the client side"]
-        },
-        {
-          id: "app3",
-          title: "Approach 3 — Redis-backed seat reservation with TTL",
-          description: "Using Redis to store temporary reservations with a Time-To-Live (TTL) using atomic `SETNX` operations.",
-          pros: ["Extremely fast", "Automatic expiration of abandoned reservations via TTL", "Decouples temporary state from persistent database state"],
-          cons: ["Requires managing an additional infrastructure component (Redis)", "Potential edge cases if Redis goes down"]
-        }
-      ],
-      finalApproach: "As a design option, a Redis reservation with TTL could temporarily hold a seat while payment completes. This pattern is not implemented in APEXMATCH; that project uses PostgreSQL transactions and row-level locks.",
-      tradeoffs: "The main trade-off is the added complexity of maintaining Redis and handling potential inconsistencies between Redis and the primary database in disaster scenarios. However, the performance benefits and the elegant handling of abandoned carts via TTL outweigh the infrastructure overhead.",
-      architectureNotes: "This note explores a possible client -> API -> booking service flow with Redis for temporary reservations and PostgreSQL for persistent storage. It is a design exploration, not an implemented APEXMATCH architecture. Redis idempotency and RabbitMQ are not implemented in APEXMATCH.",
-      realWorldApplicability: "This pattern is essential for any high-contention booking scenario: movie tickets, flash sales for concerts, or limited-inventory e-commerce drops.",
-      conclusion: "The exercise compares trade-offs between database locking, optimistic concurrency, and temporary reservations without presenting the proposed Redis pattern as implemented work.",
-      visible: true,
-      order: 1
-    },
-    {
-      id: "en2",
-      slug: "food-delivery-optimization",
-      title: "Food Delivery Optimization",
-      summary: "Assigning 30 orders across 5 delivery partners over different locations efficiently.",
-      highlight: "A hybrid approach combining spatial clustering and SLA-aware priority assignment.",
-      tags: ["System Design", "Optimization", "Algorithms"],
-      thoughtProcess: "In a Swiggy-style delivery platform, efficiently dispatching orders to delivery partners is critical for maintaining delivery times and minimizing operational costs. A naive approach might just assign orders to the first available driver, but this leads to inefficient routing and missed SLAs. We need to consider the distance between the restaurant, the customer, and the driver, as well as the time elapsed since the order was placed.",
-      approaches: [
-        {
-          id: "app1",
-          title: "Approach 1 — Naive round-robin assignment",
-          description: "Assigning incoming orders to drivers in a simple circular queue.",
-          pros: ["Extremely simple to implement", "Ensures even distribution of order volume among drivers"],
-          cons: ["Completely ignores spatial efficiency", "Can lead to massive delays and high travel costs"]
-        },
-        {
-          id: "app2",
-          title: "Approach 2 — Greedy nearest-partner using Haversine distance",
-          description: "Calculating the distance between the restaurant and all available drivers, assigning the order to the closest one.",
-          pros: ["Reduces initial pickup time", "Relatively straightforward to calculate"],
-          cons: ["Doesn't account for driver batching (one driver taking multiple nearby orders)", "Can starve drivers in less busy areas"]
-        },
-        {
-          id: "app3",
-          title: "Approach 3 — K-means clustering with SLA priority",
-          description: "Clustering active orders based on pickup/dropoff proximity and assigning batches to drivers, while boosting priority of older orders.",
-          pros: ["Highly efficient routing", "Reduces total distance traveled by the fleet", "Helps meet SLAs for older orders"],
-          cons: ["Computationally expensive to run frequently", "Requires complex tuning of cluster sizes and weights"]
-        }
-      ],
-      finalApproach: "I designed a hybrid approach: we cluster pickups by restaurant proximity (batching orders from the same or nearby restaurants going to similar areas), then assign each cluster to the nearest available partner using a weighted scoring system. The score incorporates distance, driver capacity, and a priority multiplier that increases as an order nears its SLA deadline.",
-      tradeoffs: "This hybrid system introduces significant algorithmic complexity and requires tuning the weights (e.g., how much to prioritize SLA vs. distance). However, it drastically improves throughput during peak hours compared to greedy assignment.",
-      architectureNotes: "A background job runs periodically to analyze the active order pool, form clusters, and generate assignment proposals. The dispatch service then executes these proposals.",
-      realWorldApplicability: "This logic forms the core of logistics networks, ride-sharing platforms, and any system requiring multi-agent spatial optimization.",
-      conclusion: "Greedy algorithms fail at scale; true efficiency requires batching and intelligent prioritization.",
-      visible: true,
-      order: 2
-    },
     {
       id: "en3",
       slug: "apexmatch-atomic-booking",

@@ -22,7 +22,7 @@ export function Contact() {
           </p>
           <div className="flex justify-center">
             <Button asChild size="lg" variant="secondary" className="h-14 px-8 rounded-full text-primary font-bold">
-              <a href={`mailto:${data.profile.email}`}>
+              <a href={data.profile.linkedin} target="_blank" rel="noopener noreferrer">
                 Say Hello <ArrowRight className="ml-2 h-5 w-5" />
               </a>
             </Button>

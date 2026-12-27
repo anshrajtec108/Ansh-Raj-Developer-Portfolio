@@ -40,7 +40,9 @@ export default function CertificationDetail() {
     );
   }
 
-  const verifUrl = cert.verificationUrl || cert.proofUrl;
+  const verifUrl = cert.verificationUrl;
+  const certificateUrl = cert.fullImageUrl ?? cert.proofUrl;
+  const isPdfCertificate = certificateUrl?.toLowerCase().endsWith(".pdf");
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -60,8 +62,12 @@ export default function CertificationDetail() {
               className="flex items-center gap-4 mb-6 text-muted-foreground text-sm font-medium"
             >
               <span className="flex items-center gap-1.5"><Building className="h-4 w-4" /> {cert.issuer}</span>
-              <span>•</span>
-              <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /> {cert.date}</span>
+              {cert.date && (
+                <>
+                  <span>•</span>
+                  <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /> {cert.date}</span>
+                </>
+              )}
             </motion.div>
 
             <motion.h1 
@@ -98,7 +104,32 @@ export default function CertificationDetail() {
             )}
           </header>
 
-          {cert.fullImageUrl && (
+          {certificateUrl && isPdfCertificate ? (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3 }}
+              className="mb-16 rounded-2xl border border-border bg-card p-8 text-center shadow-lg md:p-12"
+            >
+              <div className="mx-auto flex max-w-lg flex-col items-center">
+                <div className="mb-5 rounded-2xl border border-primary/20 bg-primary/10 p-5 text-primary">
+                  <Award className="h-10 w-10" />
+                </div>
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                  HackerRank · PDF certificate
+                </p>
+                <h2 className="mt-3 text-2xl font-bold text-foreground">{cert.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Open the certificate document to view the original credential.
+                </p>
+                <Button asChild size="lg" className="mt-6 rounded-full">
+                  <a href={certificateUrl} target="_blank" rel="noopener noreferrer">
+                    <Award className="mr-2 h-5 w-5" /> Open Certificate PDF
+                  </a>
+                </Button>
+              </div>
+            </motion.div>
+          ) : certificateUrl ? (
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -113,23 +144,23 @@ export default function CertificationDetail() {
                         Click to expand
                       </span>
                     </div>
-                    <img 
-                      src={cert.fullImageUrl} 
-                      alt={`${cert.title} Certificate`} 
+                    <img
+                      src={certificateUrl}
+                      alt={`${cert.title} Certificate`}
                       className="w-full h-auto max-h-[60vh] object-contain"
                     />
                   </div>
                 </DialogTrigger>
-                <DialogContent className="max-w-5xl p-1 bg-transparent border-none shadow-none">
-                  <img 
-                    src={cert.fullImageUrl} 
-                    alt={`${cert.title} Certificate Full`} 
+                <DialogContent className="max-w-5xl border-none bg-transparent p-1 shadow-none">
+                  <img
+                    src={certificateUrl}
+                    alt={`${cert.title} Certificate Full`}
                     className="w-full h-auto rounded-lg"
                   />
                 </DialogContent>
               </Dialog>
             </motion.div>
-          )}
+          ) : null}
 
           <div className="space-y-16">
             

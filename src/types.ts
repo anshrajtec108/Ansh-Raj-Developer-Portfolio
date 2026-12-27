@@ -11,13 +11,16 @@ export interface Profile {
   resumeUrl: string;
 }
 
-export type SkillCategory = 'Frontend' | 'Backend' | 'Tools & DevOps' | 'Currently Learning';
+export type SkillCategory =
+  | 'Backend & Data'
+  | 'Frontend (Foundational)'
+  | 'Tools & DevOps'
+  | 'Currently Learning';
 
 export interface Skill {
   id: string;
   category: SkillCategory;
   name: string;
-  proficiency: number; // 1-100
   linkedProjectIds: string[];
   linkedProofIds: string[];
   notes: string;
@@ -52,7 +55,7 @@ export interface Certification {
   slug: string;
   title: string;
   issuer: string;
-  date: string;
+  date?: string;
   shortDescription: string;
   thumbnailUrl?: string;
   fullImageUrl?: string;
